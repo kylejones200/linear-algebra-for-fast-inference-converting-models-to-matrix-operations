@@ -74,7 +74,7 @@ This approach scales naturally. Whether you're making 10 or 10,000 predictions, 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from scipy.special import expit
-
+np.random.seed(0)
 # Simulate training
 X_train = np.random.randn(100, 3)
 y_train = (X_train @ np.array([0.5, -1.2, 2.0]) + 0.3 > 0).astype(int)
@@ -99,10 +99,20 @@ This will output a vector of predicted probabilities, one for each row of `X_bat
 #### Neural Network Batching Example
 ```python
 import torch
+from torch import nn
 import numpy as np
-
-# Reuse trained model from earlier
-model.eval()
+torch.manual_seed(0)
+# Define and train a small neural network (2 input features)
+nn_model = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Linear(16, 1))
+X_nn = torch.rand(200, 2) * 5
+y_nn = (X_nn[:, :1] + X_nn[:, 1:])  # example target: x1 + x2
+optimizer = torch.optim.Adam(nn_model.parameters(), lr=0.01)
+for _ in range(500):
+    optimizer.zero_grad()
+    loss = nn.functional.mse_loss(nn_model(X_nn), y_nn)
+    loss.backward()
+    optimizer.step()
+nn_model.eval()
 # Batch of new inputs
 X_batch = np.array([
     [2.0, 3.0],
@@ -112,7 +122,7 @@ X_batch = np.array([
 # Inference using PyTorch (batch-aware)
 with torch.no_grad():
     X_tensor = torch.tensor(X_batch, dtype=torch.float32)
-    predictions = model(X_tensor)
+    predictions = nn_model(X_tensor)
     print("Batch predictions (NN):", predictions.numpy().flatten())
 ```
 
