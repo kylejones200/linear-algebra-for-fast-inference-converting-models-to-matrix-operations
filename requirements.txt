@@ -109,8 +109,6 @@ python-dateutil==2.9.0.post0
     # via
     #   matplotlib
     #   pandas
-pyyaml==6.0.3
-    # via linear-algebra-for-fast-inference-converting-model
 scikit-learn==1.8.0
     # via linear-algebra-for-fast-inference-converting-model
 scipy==1.17.1

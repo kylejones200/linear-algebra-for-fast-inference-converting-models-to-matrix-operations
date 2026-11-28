@@ -14,40 +14,17 @@ Let's walk through some common models that can be rewritten as pure linear algeb
 
 Medium article: [Linear Algebra for Fast Inference](https://medium.com/@kylejones_47003/linearalgebrafastinference)
 
-## Project Structure
+## How to run
 
-```
-.
-├── README.md           # This file
-├── main.py            # Main entry point
-├── config.yaml        # Configuration file
-├── requirements.txt   # Python dependencies
-├── src/               # Core functions
-│   ├── core.py        # Linear algebra inference functions
-│   └── plotting.py    # Tufte-style plotting utilities
-├── tests/             # Unit tests
-├── data/              # Data files
-└── images/            # Generated plots and figures
+```bash
+uv sync
+uv run python notebook.py
 ```
 
-## Configuration
-
-Edit `config.yaml` to customize:
-- System dimensions (n variables, m equations)
-- Inference method (lstsq, pinv)
-- Output settings
-
-## Linear Algebra Methods
-
-Inference methods:
-- Least Squares (lstsq): Standard least squares solution
-- Pseudoinverse (pinv): Moore-Penrose pseudoinverse
-- Fast Computation: Optimized linear algebra operations
+`notebook.py` (exported from `notebook.ipynb`) fits a logistic regression on the Iris data with scikit-learn. The article's other examples are in `article.md`.
 
 ## Caveats
 
-- By default, generates synthetic linear systems.
-- Method selection depends on system properties.
 - Large systems may require memory optimization.
 
 ## Disclaimer
